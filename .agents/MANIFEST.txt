@@ -1,0 +1,58 @@
+project context
+
+ORIGINAL EMAIL TO CANDIDATES
+
+Hi everyone,
+Thanks for your interest in Quicken’s Summer 2027 internship program! For your interview, we’d like you to build something with Quicken Blank Canvas, a small React starter project with a sprite that draws on a canvas. It’s intentionally bare-bones so you can pick an idea you’re excited about and make it your own.
+Who should complete this exercise: Please complete Blank Canvas if you’re being considered for any of our Product Development internships: Frontend Engineering, Backend Engineering, Quality Assurance (QA), or Data Analyst (QDP). If you’re being considered only for Finance or Marketing, you can skip the exercise.
+You can fork the repo, clone it, or download the ZIP from the green Code menu. Use whichever works best for you. If you’d rather keep your work private, clone it locally or download the ZIP instead of making a public fork. The README has the setup steps.
+Please reply by 11:59 p.m. Pacific on Sunday, January 10, 2027 with a screenshot and a short summary of what you built. For the interview, have your project ready to run on your computer so you can demo it over Zoom.
+We recommend using AI for this project. Try it where it helps, whether that’s brainstorming, researching an approach, writing code, or debugging. Use your own judgment about what to keep, change, or leave out. In the interview, we’d like you to walk us through a couple of techniques you tried, what worked or didn’t, and how you checked the results. If you used AI-generated code, be ready to explain how it works and why you kept it.
+We’ll use your project as a starting point for the interview conversation. We’re looking forward to seeing what you build! Please reach out if you have trouble opening or running it.
+Best,
+Ricky and Haiyan
+
+README
+
+Quicken Blank Canvas
+
+Blank Canvas is a small React starter project with a sprite that draws on an HTML canvas. It's intentionally bare-bones: pick an idea you're excited about and use it to build something you can show us in your interview.
+
+Getting started
+
+Install the LTS version of Node.js. It includes npm.
+
+On GitHub, choose Code → Download ZIP and unzip it, or clone this repository.
+
+Open a terminal in the project folder (the one that contains package.json) and run:
+
+npm ci
+npm start
+Open the local URL printed in your terminal, usually http://localhost:3000.
+
+Using AI
+
+We recommend using AI for this project. Try it where it helps: brainstorming ideas, researching an approach, debugging, or writing and testing code. Use your own judgment about what to keep, change, or leave out. If you use AI-generated code, make sure you understand how it works and how it fits into your project.
+
+Preparing for the interview
+
+Have the project ready to run on your computer so you can demo it over Zoom. Bring a couple of examples of how you used AI: what you tried, what worked or didn't, and how you checked the result. We'd love for you to teach us one technique from your workflow and explain why it helped.
+
+Follow the instructions in your invitation email for what to send back and when.
+
+PLANNED FEATURES BY ANDRES
+
+
+- Keyboard Controls: Allow the user to use WASD or the arrow keys to control the turtle on screen, and make navigating the canvas more intuitive to our natural instinct for on-screen movement. Ctrl + [X] (where X is some keyboard key) will also print the shape assigned to that hotkey instead of need to click on the shape from the screen every time.
+
+- Custom Shapes: The user will be able to draw a triangle, square, 5-pointed star, and hexagon using on-screen buttons and keyboard shortcuts. They will also be able to draw a custom shape created by themselves in a rich shape editor (with naming, keyboard shortcut mapping, and coloring)
+
+- Color Options: The user can select from 10 color presets for drawing on screen, as well as add custom colors to their palette from a color picker. These options also will exist for the canvas
+
+- Dark Mode: The user can select from the currently shipped light mode as their app interface as well as a dark mode that is easier on the eyes for usage at night
+
+- New UI: I plan on redesigning the user interface to be more aligned with modern drawing software setups (left and right panels, a bottom row of buttons) to make the canvas as large as possible for the user 
+
+- Drawing Animation: Instead of the cursor instantly printing the shape to the screen, I’d like to implement a way for the cursor to actively draw the shape the user selects for visual appeal and to show the user how exactly that shape is drawn (this might also help the user know how their custom shape is interpreted by the software, so they might be able to better design their shape in the way they intend for it to look)
+
+- Save Canvas as File: I’d like a simple image saving feature so that user can save their creation to their computer in a straight-forward process instead of needing to screenshot.
