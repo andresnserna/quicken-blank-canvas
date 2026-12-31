@@ -1,0 +1,15 @@
+this is a vocabulary list for the codebase, as i prompt the agents with instructions, some words might be used interchangeably, but this vocab list is final and each term should only be used exactly as transcribed from instructions given
+here's an example
+
+SHIP = turtle, player, user
+
+^^ for this, if i give an instruction where i mention "player has a, b, c property and does x, y, z"
+write the code using "SHIP = ship = Ship" (or whatever writing case is appropriate) as the naming convention
+
+- sometimes two words might actually be referred to similarly in the same parent concept (two object types inheriting a parent class), if this is the case, ask for clarification on naming, then update this vocab list for future reference
+- continually update this list of vocab words and equivalents as the project progresses and you receive more instructions from me
+
+BEGIN VOCABULARY LIST
+
+SHIP = player, user, turtle, client, shooter
+ASTEROID = projectiles, shapes, asteroids, rocks

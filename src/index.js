@@ -38,6 +38,7 @@ function ReactRoot(){
     console.log('turtle X:', turtle.x, ' Y:', turtle.y, ' angle:', turtle.angle );
     const width = sizeEnum[size][0];
     const height = sizeEnum[size][1];
+    
     return (
         <div style={styles.root}>
             <div style={styles.header}>

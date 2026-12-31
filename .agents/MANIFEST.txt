@@ -42,17 +42,111 @@ Follow the instructions in your invitation email for what to send back and when.
 
 PLANNED FEATURES BY ANDRES
 
+# MVP: Movement + UI
 
-- Keyboard Controls: Allow the user to use WASD or the arrow keys to control the turtle on screen, and make navigating the canvas more intuitive to our natural instinct for on-screen movement. Ctrl + [X] (where X is some keyboard key) will also print the shape assigned to that hotkey instead of need to click on the shape from the screen every time.
+get the movement around the canvas setup
 
-- Custom Shapes: The user will be able to draw a triangle, square, 5-pointed star, and hexagon using on-screen buttons and keyboard shortcuts. They will also be able to draw a custom shape created by themselves in a rich shape editor (with naming, keyboard shortcut mapping, and coloring)
+- WASD movement
+- facing the direction of the mouse cursor
+- the combination of the two at the same time to mimc how the ship moves in asteroid
+- a mouse click fires the selected bullet in the direction the player is facing
 
-- Color Options: The user can select from 10 color presets for drawing on screen, as well as add custom colors to their palette from a color picker. These options also will exist for the canvas
+get the minimal UI there
 
-- Dark Mode: The user can select from the currently shipped light mode as their app interface as well as a dark mode that is easier on the eyes for usage at night
+- title in the upper left
+- turtle spawns at center of screen
+- the start text
+- stars in the background that twinkle a bit
 
-- New UI: I plan on redesigning the user interface to be more aligned with modern drawing software setups (left and right panels, a bottom row of buttons) to make the canvas as large as possible for the user 
+# MVP: Shooting
 
-- Drawing Animation: Instead of the cursor instantly printing the shape to the screen, I’d like to implement a way for the cursor to actively draw the shape the user selects for visual appeal and to show the user how exactly that shape is drawn (this might also help the user know how their custom shape is interpreted by the software, so they might be able to better design their shape in the way they intend for it to look)
+be able to shoot a small projectile from the point of the ship, of the 3 shape types (in their respective colors)
 
-- Save Canvas as File: I’d like a simple image saving feature so that user can save their creation to their computer in a straight-forward process instead of needing to screenshot.
+you change shapes with 1=triangle, 2=square, 3=star
+
+the color of the shape you’re you currenlty have selcted is the color of your ship
+
+- shape class
+    - triangle
+    - square
+    - star
+- projectile class
+- asteroid class
+- ship class
+
+# MVP: Lives + Hitboxes
+
+the player has 3 lives, and is an instrisic property of the ship class, or maybe should it be a “life” class that is extended by the player as well as projectiles? like, projectiles ig have 1 life in that sense, and can only be killed by the correct hitbox (shape) touching their hitbox, wheras 3 differnt kinds of hitboxes can touch the player and remove a life
+
+- life class
+
+should there be a sprite class?, hrm i think maybe at the highest level, i forsee a life class (somehting that is alive on screen, the ship and projectiles)
+
+and ig shape is a part of that property since anythign that’s alive needs to be drawn in some kind of way
+
+properties like
+
+- verticies
+- line color
+- size (maybe the length of a side? of the drawn shape?)
+- speed
+- direction (which way is the object facing), an int 0-360 for the degrees on a circle, that’s the facing direction
+- rotational speed
+- health
+- pos_X (coordinate postion on the playing area, in a grid with the center of screen, the starting place being 0,0 and a simple 4 quadrant playing area. so yeah position can have -x,-y but the boundaries of the playing area are clearly defined as a pre-load routine, and the outer boundaries (for spawing sprites “off-screen”) are also clearly defined, so a precondition of instantiaing something on screen should exisit in whatever class has this property, and as a graceful handling of OOB will just place the proposed sprite as cloose to the edge fo the allowed space as requested by the caller
+- pos_Y (ame as pos_X)
+
+# MVP: Spawn an Asteroid
+
+asteroids are spawned off screen (at the edge of it, fully off screen so maybe like, the length of their diameter away from the center point of the sprite? that distance away from the edge coordinate of the playing area), and then their target arc is calculated to be directly towards player’s coordinate
+
+the path (a path is from starting coordinate to ending coordinate) is basically a straight line that intersects the player coordiante at the time of path calculation
+
+asteroids are spawned with a rotational speed as they rotate in movement, that speed is somewhat proportional to the moving speed of the object, but in ratio, so they’re not directly equal (like, fast moving asteroids spin a little faster but not the same speed as their moving speed)
+
+# MVP: Game-Update Loop
+
+my basic idea for the game update loop runs like this
+
+- game ends when the player has 0 lives, or a fatal error occurs that requires the game to reset, or obvi some error that is unaccounted for that exits the running program. (but that’s an unhandled exception so ig that ends the game ANYWAYS, im more so thinking of handled exceptions that can just reset the game so the user doesn’t get kicked out
+    - when an unhandled exception happens tho, show a popup that prints the error to the text box, and a simple “ok” option that returns the player to the begging screen
+
+asteroid starts at a random location off screen, with the largest size, slowest speed, and default rotational speed, always starts with easy dificulty
+
+- there will be predefined difficulties that the game switches to, and the params for difficulty are as follows
+    - num_of_shape_types = (or some sort of way to distiguish that only X types of shapes are allowed to be spawned right now, varying from 1 to 3, bc ig that could be a tracked between a few variables or some sort of global)
+    - size_range_lower = (the lower bound of how small asteroids can get, higher difficulties have smaller/bigger asteroids, so by default the range is small, asteroids are all roughly the same size)
+    - size_range_upper = (similar purpose to the above property, but the default range starts towards the bigger end (bigger asteroids are easier to destroy)
+    - movement_speed = self explanatory, the speed at which the asteroid travels along the path. rotational speed = the speed at which the asteroid roatates, this is proportional to the movement speed so ig is just an intrisic property, it’s set whenever the movement speed is updated or instantiated
+    - hitbox_size = hitbox is calculated as a copy of the shape, but to a special size (easier difficulties, meaning the hitbox is slightly smaller than the ddrawn shape on screen for forgiveness. higher dificulties slowly inch it upwards to eventually be just outside the drawn shape on screen, but not by too much since that would be a little unfair. the player’s hitbox is constant, so that’s owned by the player class
+
+the difficulty slope i want to increase every 30s, but im not sure how to plan that as efficient as possible. basically you start with one shape, one small size range, and one speed, and you increase dificulty in this order:
+
+1. increase size range
+2. increase moving speed
+3. increase spawn rate
+4. increase spawn amount (two asteroids spawned at once)
+5. increase num_of_shape_types
+
+maybe have a function that handles the increase to all of these by taking in an option value, and then just updating the appropriate property by += num by something, in the switch case “num” will be a differnt thing for each value because they all will update with differnt ranges, values, n stuff, but as long as the caller specifies what to update, this func can handle it. it’ll be the job of the caller or callsite to track which option to update in order, maybe like a linked list that moves the pointer forward each time so it can loop around to the front when needed
+
+so the loop migth be like
+
+- start with beggining screen, prompting the player to press spacebar to start
+- the player starts at coords 0,0
+
+loop start
+
+- start timer
+- spawn asteroid with random properties in accordance with the dificulty
+- calculate path to target
+- launch it (animate it going towards the player, checking at every frame if the hitboxes collide,
+    - if they do, subtract a life from the player, and call a “player hit” animation [which will start as an empty animation for now but i want the impl there if i have time])
+- timer at 30s?
+    - yes?
+        - call upon next option in the option array, send to the update dificulty func,
+        - move option array ptr forward,
+        - reset timer
+    - no? continue loop
+
+   
