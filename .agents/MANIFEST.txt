@@ -42,6 +42,27 @@ Follow the instructions in your invitation email for what to send back and when.
 
 PLANNED FEATURES BY ANDRES
 
+basically asteriods, but the twist is you have to fire the matching shape at the incoming asteroid to destroy it. three shapes are: triangle, square, 5 point star
+
+GAME FLOW
+
+- page loads, you’re prompted to press space bar to start the game, countdown starts
+- asteroids spawn in slowly at first, with maybe one shape for the first few, then faster, then another shape, then faster, then 3 shapes. somewhat constant speeed before speeds up and just goes up from there
+    - one shape, spawn speed slow
+    - speed up spawn rate
+    - two shapes, spawn speed slow
+    - speed up spawn rate
+    - three shapes, spawn speed slow
+    - speed up spawn rate at a steady climb, increasing “slope” of speed at set intervals
+
+MECHANICS
+
+you move the position of the turtle with WASD, and the angle it faces is pointed towards the mouse cursor
+
+you have 3 lives, after that game resets
+
+triangles are cyan, squares are green, stars are magenta
+
 # MVP: Movement + UI
 
 get the movement around the canvas setup
